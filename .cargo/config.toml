@@ -1,0 +1,8 @@
+# `cargo aoc 2024 5`   == cargo run --quiet -- 2024 5
+# `cargo solve 2024 5` == cargo run --release --quiet -- 2024 5
+#
+# The trailing `--` is required: without it cargo would swallow flags that
+# collide with its own (our `-j/--jobs`, for example).
+[alias]
+aoc = "run --quiet --"
+solve = "run --release --quiet --"

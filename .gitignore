@@ -1,0 +1,4 @@
+/target
+# Personal puzzle inputs: never commit them (AoC asks you not to redistribute).
+/input/*
+!/input/.gitkeep

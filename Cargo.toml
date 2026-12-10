@@ -1,0 +1,25 @@
+[package]
+name = "aoc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Advent of Code solutions: one file per day, many years"
+publish = false
+
+[dependencies]
+# Linker-level registration: lets each day file register itself into
+# `registry::REGISTRATIONS` without a central list and without startup cost.
+linkme = "0.3"
+# De-indented multi-line string literals, so puzzle examples stay readable.
+indoc = "2"
+winnow = "1.0.5"
+
+# Puzzle code is compute-heavy even in debug builds. opt-level = 1 keeps
+# `cargo run` usable while staying quick to compile.
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
